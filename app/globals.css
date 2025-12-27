@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Niger Biscuit custom color palette */
+:root {
+  --background: #faf6f0; /* Background cream */
+  --foreground: #4a2e1b; /* Chocolate brown */
+  --card: #ffffff;
+  --card-foreground: #4a2e1b;
+  --popover: #ffffff;
+  --popover-foreground: #4a2e1b;
+  --primary: #4a2e1b; /* Chocolate brown */
+  --primary-foreground: #faf6f0;
+  --secondary: #e8cfa9; /* Biscuit beige */
+  --secondary-foreground: #4a2e1b;
+  --muted: #e8cfa9;
+  --muted-foreground: #6b4d3a;
+  --accent: #c0392b; /* Warm red accent */
+  --accent-foreground: #ffffff;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --border: #e8cfa9;
+  --input: #e8cfa9;
+  --ring: #4a2e1b;
+  --chart-1: #4a2e1b;
+  --chart-2: #c0392b;
+  --chart-3: #e8cfa9;
+  --chart-4: #6b4d3a;
+  --chart-5: #8b5a3c;
+  --radius: 0.5rem;
+  --sidebar: #faf6f0;
+  --sidebar-foreground: #4a2e1b;
+  --sidebar-primary: #4a2e1b;
+  --sidebar-primary-foreground: #faf6f0;
+  --sidebar-accent: #e8cfa9;
+  --sidebar-accent-foreground: #4a2e1b;
+  --sidebar-border: #e8cfa9;
+  --sidebar-ring: #4a2e1b;
+}
+
+/* Custom fonts - Playfair Display for headers, Lato for body */
+@theme inline {
+  --font-sans: "Lato", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fade-in animation for scroll sections */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover zoom effect with subtle shadow for logos and icons */
+.hover-zoom {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-zoom:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(74, 46, 27, 0.15);
+}
+
+/* Added shadow-hover class for subtle shadow effect without zoom - for brand names and icons */
+.shadow-hover {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.shadow-hover:hover {
+  box-shadow: 0 6px 20px rgba(74, 46, 27, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Updated icon-hover class to remove cursor pointer since icons are not clickable */
+.icon-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.icon-hover:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 15px rgba(74, 46, 27, 0.2);
+}
+
+/* Added 3D pop-out effect for product images */
+.product-image-3d {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-image-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(74, 46, 27, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.product-image-3d:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(74, 46, 27, 0.25), 0 8px 16px rgba(74, 46, 27, 0.15);
+}
+
+.product-image-3d:hover::before {
+  opacity: 1;
+}
+
+.product-image-3d img,
+.product-image-3d > span > img {
+  transition: transform 0.4s ease !important;
+}
+
+.product-image-3d:hover img,
+.product-image-3d:hover > span > img {
+  transform: scale(1.15) !important;
+}
